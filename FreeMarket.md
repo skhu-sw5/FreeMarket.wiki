@@ -61,3 +61,6 @@ jwt:
   access-token-validity-in-seconds: 3600     # 1시간
   refresh-token-validity-in-seconds: 2592000 # 30일
 ```
+
+# 프로젝트 구조
+![image](https://github.com/user-attachments/assets/437b59a3-aeff-4d6f-85e2-92bc1155ced3)
