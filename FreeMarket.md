@@ -1,66 +1,103 @@
-# FreeMarket 프로젝트
-FreeMarket은 개인 간 온라인 중고 거래 플랫폼 애플리케이션입니다. 사용자들은 상품을 등록하고, 검색하며, 구매할 수 있습니다.
+# FreeMarket - 교내 중고거래 플랫폼
+- FreeMarket은 대학교 내에서 학생들이 안전하고 편리하게 중고물품을 거래할 수 있는 웹 플랫폼입니다. 학교 이메일 인증을 통해 신뢰성을 확보하고, 다양한 카테고리의 물품을 거래할 수 있습니다.
 
 ## 주요 기능
+### 사용자 관리
+- 일반 회원가입 및 소셜 로그인(Google, Kakao, Naver) 지원
+- 학교 이메일 인증을 통한 신원 확인
+- 사용자 프로필 관리 및 비밀번호 변경
 
-- 회원 가입 및 로그인(일반/판매자/관리자)
-- 상품 등록, 검색, 구매
-- 주문 및 결제 관리
-- 리뷰 시스템
+### 상품 관리
+- 다양한 카테고리별 상품 등록, 조회, 수정, 삭제
+- 다중 이미지 업로드 및 썸네일 자동 생성
+- 상품 검색 및 필터링 기능
+
+### 거래 시스템
+- 관심상품(찜하기) 등록 및 관리
+- 판매완료 처리 및 구매자 지정
+- 구매/판매 내역 조회
+
+### 리뷰 시스템
+- 거래 후 판매자에 대한 별점 및 리뷰 작성
+- 리뷰 수정 및 삭제
+- 사용자별 평점 통계 확인
 
 ## 기술 스택
+### 백엔드
+- 언어: Java 21
+- 프레임워크: Spring Boot 3.4.4, Spring Security, Spring Data JPA
+- 빌드 도구: Gradle 8.13
+- 데이터베이스: MySQL (프로덕션), H2 (개발)
+- 인증/인가: JWT, OAuth2.0
 
-- Backend: Spring Boot 3.4.4, Java 21
-- Security: Spring Security, JWT
-- DateBase: H2(개발), MySQL(운영), RDS
-- Frontend: HTML, CSS, JavaScript, Vue
-- 빌드 도구: Gradle
+### 프론트엔드
 
-## 목차
+## 주요 라이브러리
+- QueryDSL: 타입 안전한 쿼리 작성
+- Swagger/SpringDoc: API 문서화
+- Thumbnailator: 이미지 썸네일 생성
+- JJWT: JWT 토큰 관리
 
-1. [개발 환경 설정](#개발-환경-설정)
-2. [프로젝트 구조](#프로젝트-구조)
-3. [도메인 모델](#도메인-모델)
-4. [API 명세](#도메인-모델)
-5. [프론트엔드 가이드](#프론트엔드-가이드)
-6. [배포 가이드](#배포-가이드)
+## 프로젝트 구조
+<img width="1078" alt="image" src="https://github.com/user-attachments/assets/341424c3-5a7c-4c63-bcdc-31c1a933a39e" />
 
-# 개발 환경 설정
 
-- JDK 21
-- Git
-- IDE (IntelliJ IDEA 권장)
-- H2 (개발 환경용)
 
-H2 콘솔은 애플리케이션 실행 후 다음 URL에서 접근 가능합니다
-http://localhost:8080/h2-console
+## 개발 환경 설정
+### 프로젝트 클론
+- `bashgit clone https://github.com/your-username/FreeMarket.git`
+- `cd FreeMarket`
 
-- JDBC URL: jdbc:h2:tcp://localhost/~/freemarket
-- 사용자명: sa
-- 비밀번호: (빈 문자열)
- 
-### application-secret.yml 설정
-프로젝트 루트에 src/main/resources/application-secret.yml 파일을 생성하고 다음 내용을 추가합니다
+### 개발용 환경 변수 설정 (`application-secret.yml` 파일 생성)
+`yaml# src/main/resources/application-secret.yml`
 ```java
-spring:
-  config:
-    activate:
-      on-profile: secret
+jwt:
+  secret: your-jwt-secret-key
 
-# MySQL 데이터베이스 연결 정보
 mysql:
   host: localhost
   port: 3306
   database: freemarket
-  username: root
-  password: your_password
+  username: your-username
+  password: your-password
 
-# JWT 설정
-jwt:
-  secret-key: your_jwt_secret_key
-  access-token-validity-in-seconds: 3600     # 1시간
-  refresh-token-validity-in-seconds: 2592000 # 30일
+oauth2:
+  google:
+    client-id: your-google-client-id
+    secret: your-google-client-secret
+  kakao:
+    client-id: your-kakao-client-id
+    secret: your-kakao-client-secret
+  naver:
+    client-id: your-naver-client-id
+    secret: your-naver-client-secret
+
+mail:
+  username: your-email@gmail.com
+  password: your-email-password
+
+file:
+  upload-dir: /path/to/images
+  thumbnail-dir: /path/to/thumbnails
+
 ```
 
-# 프로젝트 구조
-![image](https://github.com/user-attachments/assets/437b59a3-aeff-4d6f-85e2-92bc1155ced3)
+## API 문서
+- Swagger UI를 통해 API 문서를 확인할 수 있습니다:
+- `http://{baseurl}/swagger-ui/index.html`
+
+## 주요 기능 세부 설명
+### 인증 시스템
+- JWT 기반 인증: 액세스 토큰(30분), 리프레시 토큰(7일)
+- 소셜 로그인(Google, Kakao, Naver) 지원
+- 학교 이메일 인증을 통한 서비스 이용 자격 확인
+
+### 상품 관리
+- 카테고리: 교재/서적, 전자기기, 의류/패션, 화장품/미용, 스포츠/레저, 생활용품, 취미/게임, 기타
+- 상품 상태: 판매중, 품절, 판매중단, 승인대기
+- 다중 이미지 업로드 및 썸네일 자동 생성
+
+### 리뷰 시스템
+- 1~5점 별점 평가
+- 리뷰 작성은 실제 구매자만 가능
+- 판매자별 평점 평균 및 리뷰 통계 제공
